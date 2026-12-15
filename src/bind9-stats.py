@@ -8,7 +8,7 @@ import os
 import sys
 from typing import TextIO
 
-from commons import copy_file, copy_stream, init_i18n
+from commons import copy_file, copy_stream, init_i18n, read_version
 
 
 def usage(out: TextIO) -> None:
@@ -31,7 +31,7 @@ def usage(out: TextIO) -> None:
 
 
 def version(out: TextIO) -> None:
-    out.write("bind9-stats dev\n")
+    out.write(f"bind9-stats {read_version()}\n")
     out.write(_("Copyright (C) {year} {author}\n").format(year=2026, author="Lenik"))
     out.write(_("License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"))
     out.write(_("This is free software: you are free to change and redistribute it.\n"))

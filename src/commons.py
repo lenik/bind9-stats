@@ -10,6 +10,7 @@ from __future__ import annotations
 import gettext
 import locale
 import os
+from functools import lru_cache
 from pathlib import Path
 from typing import BinaryIO
 
@@ -28,6 +29,23 @@ def init_i18n(argv0: str) -> gettext.NullTranslations:
     trans = gettext.translation(TEXT_DOMAIN, localedir=localedir, fallback=True)
     trans.install()
     return trans
+
+
+@lru_cache(maxsize=1)
+def read_version() -> str:
+    """Return package version from VERSION next to sources, env, or 'dev'."""
+    env = os.environ.get("BIND9_STATS_VERSION")
+    if env:
+        return env.strip()
+    here = Path(__file__).resolve().parent
+    for candidate in (here / "VERSION", here.parent / "VERSION"):
+        if candidate.is_file():
+            text = candidate.read_text(encoding="utf-8").strip().splitlines()
+            if text:
+                v = text[0].strip().lstrip("v")
+                if v:
+                    return v
+    return "dev"
 
 
 def copy_stream(src: BinaryIO, dst: BinaryIO) -> None:

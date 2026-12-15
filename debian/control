@@ -1,7 +1,7 @@
 Source: bind9-stats
 Section: utils
 Priority: optional
-Maintainer: Lenik <bind9-stats@bodz.net>
+Maintainer: Lenik (谢继雷) <bind9-stats@bodz.net>
 Build-Depends: debhelper-compat (= 13), meson, ninja-build, python3, gettext, asciidoctor
 Standards-Version: 4.6.0
 Homepage: https://github.com/lenik/bind9-stats
@@ -9,10 +9,13 @@ Rules-Requires-Root: no
 
 Package: bind9-stats
 Architecture: any
-Depends: 
-    python3, 
+Depends:
+    python3,
     ${misc:Depends}
-Description: Meson-based CLI project template with example app
- bind9-stats is a template repository for small Python command-line utilities.
- It currently ships the bind9-stats example application and Debian packaging
- metadata, and includes Python unittest integration.
+Recommends:
+    zstd
+Description: BIND9 access-log archive and stats tools
+ Tools for BIND9 access/query logs: accesslog archives logs by UTC day
+ and generates a static HTML stats site; bind9-stats remains available as
+ a small example utility. Includes man pages, bash completion, and
+ Python unit tests.

@@ -2,12 +2,142 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bind9-stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-24 22:31+0800\n"
+"POT-Creation-Date: 2026-12-15 15:56+0800\n"
 "Language: vi\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/bind9-stats.c:32
+#: src/accesslog.py:24
+msgid ""
+"Usage: accesslog [GLOBAL OPTION]... COMMAND [OPTION]...\n"
+"Archive BIND9 access/query logs by UTC day, or generate stats web pages.\n"
+msgstr ""
+
+#: src/accesslog.py:29
+msgid "Global options:\n"
+msgstr ""
+
+#: src/accesslog.py:31 src/bind9-stats.py:22
+msgid "repeat for more verbose loggings\n"
+msgstr "lap lai de hien thi nhieu nhat ky chi tiet hon\n"
+
+#: src/accesslog.py:33 src/bind9-stats.py:24
+msgid "show less logging messages\n"
+msgstr "hien thi it thong diep nhat ky hon\n"
+
+#: src/accesslog.py:35
+msgid "timezone for naive BIND timestamps (default: UTC)\n"
+msgstr ""
+
+#: src/accesslog.py:37 src/accesslog.py:71 src/accesslog.py:91
+#: src/bind9-stats.py:26
+msgid "display this help and exit\n"
+msgstr "hiển thị trợ giúp này và thoát\n"
+
+#: src/accesslog.py:39
+msgid "Commands:\n"
+msgstr ""
+
+#: src/accesslog.py:41
+msgid "split logs into <outdir>/YYYY/YYYY-mm/YYYY-mm-dd.log\n"
+msgstr ""
+
+#: src/accesslog.py:43
+msgid "generate a static HTML stats site from an archive tree\n"
+msgstr ""
+
+#: src/accesslog.py:45
+#, fuzzy
+msgid "show version information\n"
+msgstr "in thông tin phiên bản và thoát\n"
+
+#: src/accesslog.py:47
+msgid "Run 'accesslog COMMAND --help' for command options.\n"
+msgstr ""
+
+#: src/accesslog.py:49 src/bind9-stats.py:30
+#, fuzzy, python-brace-format
+msgid "Report bugs to: <{email}>\n"
+msgstr "Báo lỗi tới: <%s>\n"
+
+#: src/accesslog.py:55
+msgid ""
+"Usage: accesslog archive [OPTION]... FILE.log...\n"
+"Parse access.log files and group lines by UTC date under the archive dir.\n"
+msgstr ""
+
+#: src/accesslog.py:61
+msgid "archive directory (required)\n"
+msgstr ""
+
+#: src/accesslog.py:63
+msgid "UTC date YYYY-MM-DD for lines without timestamps\n"
+msgstr ""
+
+#: src/accesslog.py:65
+msgid "use each file's mtime (UTC day) for undated query lines\n"
+msgstr ""
+
+#: src/accesslog.py:67
+msgid "remove source files after a successful archive\n"
+msgstr ""
+
+#: src/accesslog.py:69
+msgid "compress day files with zstd -T0 -15 (.log.zst)\n"
+msgstr ""
+
+#: src/accesslog.py:77
+msgid ""
+"Usage: accesslog stats [OPTION]...\n"
+"Generate a static HTML stats site from archived day logs.\n"
+msgstr ""
+
+#: src/accesslog.py:83
+msgid "archive directory to scan (default: .)\n"
+msgstr ""
+
+#: src/accesslog.py:85
+msgid "result directory for index.html (required)\n"
+msgstr ""
+
+#: src/accesslog.py:87
+msgid "YEAR or YEAR-YEAR (default: all)\n"
+msgstr ""
+
+#: src/accesslog.py:89
+msgid "MO or MO-MO, 1-12 (default: all)\n"
+msgstr ""
+
+#: src/accesslog.py:97 src/bind9-stats.py:35
+#, fuzzy, python-brace-format
+msgid "Copyright (C) {year} {author}\n"
+msgstr "Bản quyền (C) %d %s\n"
+
+#: src/accesslog.py:98 src/bind9-stats.py:36
+msgid "License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+msgstr "Giấy phép AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+
+#: src/accesslog.py:99 src/bind9-stats.py:37
+msgid "This is free software: you are free to change and redistribute it.\n"
+msgstr "Đây là phần mềm tự do: bạn có thể sửa đổi và phân phối lại.\n"
+
+#: src/accesslog.py:100 src/bind9-stats.py:38
+msgid "This project opposes AI exploitation and AI hegemony.\n"
+msgstr "Dự án này phản đối bóc lột AI và bá quyền AI.\n"
+
+#: src/accesslog.py:103 src/bind9-stats.py:41
+msgid "This project rejects mindless MIT-style licensing and politically naive BSD-style licensing.\n"
+msgstr "Dự án này bác bỏ kiểu cấp phép MIT máy móc và kiểu cấp phép BSD ngây ngô về chính trị.\n"
+
+#: src/accesslog.py:107 src/bind9-stats.py:45
+msgid "There is NO WARRANTY, to the extent permitted by law.\n"
+msgstr "KHÔNG CÓ BẤT KỲ BẢO HÀNH nào trong phạm vi luật cho phép.\n"
+
+#: src/accesslog.py:175 src/accesslog.py:246
+msgid "Try 'accesslog --help' for more information."
+msgstr ""
+
+#: src/bind9-stats.py:16
 msgid ""
 "Usage: bind9-stats [OPTION]... [FILE]...\n"
 "Concatenate FILE(s) to standard output. With no FILE, or when FILE is -,\n"
@@ -17,64 +147,6 @@ msgstr ""
 "Nối các FILE và ghi ra đầu ra chuẩn. Khi không có FILE hoặc FILE là -,\n"
 "đọc từ đầu vào chuẩn.\n"
 
-#: src/bind9-stats.c:38
-msgid "repeat for more verbose loggings\n"
-msgstr "lap lai de hien thi nhieu nhat ky chi tiet hon\n"
-
-#: src/bind9-stats.c:40
-msgid "show less logging messages\n"
-msgstr "hien thi it thong diep nhat ky hon\n"
-
-#: src/bind9-stats.c:42
-msgid "display this help and exit\n"
-msgstr "hiển thị trợ giúp này và thoát\n"
-
-#: src/bind9-stats.c:44
+#: src/bind9-stats.py:28
 msgid "output version information and exit\n"
 msgstr "in thông tin phiên bản và thoát\n"
-
-#: src/bind9-stats.c:46
-#, fuzzy, c-format
-msgid "Report bugs to: <%s>\n"
-msgstr "Báo lỗi tới: <%s>\n"
-
-#: src/bind9-stats.c:54
-#, c-format
-msgid "hello, world!\n"
-msgstr ""
-
-#: src/bind9-stats.c:81
-#, fuzzy, c-format
-msgid "Copyright (C) %d %s\n"
-msgstr "Bản quyền (C) %d %s\n"
-
-#: src/bind9-stats.c:82
-msgid ""
-"License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
-msgstr ""
-"Giấy phép AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
-
-#: src/bind9-stats.c:84
-msgid "This is free software: you are free to change and redistribute it.\n"
-msgstr "Đây là phần mềm tự do: bạn có thể sửa đổi và phân phối lại.\n"
-
-#: src/bind9-stats.c:86
-msgid "This project opposes AI exploitation and AI hegemony.\n"
-msgstr "Dự án này phản đối bóc lột AI và bá quyền AI.\n"
-
-#: src/bind9-stats.c:87
-msgid ""
-"This project rejects mindless MIT-style licensing and politically naive BSD-"
-"style licensing.\n"
-msgstr ""
-"Dự án này bác bỏ kiểu cấp phép MIT máy móc và kiểu cấp phép BSD ngây ngô về "
-"chính trị.\n"
-
-#: src/bind9-stats.c:90
-msgid "There is NO WARRANTY, to the extent permitted by law.\n"
-msgstr "KHÔNG CÓ BẤT KỲ BẢO HÀNH nào trong phạm vi luật cho phép.\n"
-
-#: src/lib.c:49
-#, c-format
-msgid "%s: write error\n"
-msgstr ""

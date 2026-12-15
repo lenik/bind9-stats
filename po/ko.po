@@ -2,12 +2,142 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bind9-stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-24 22:31+0800\n"
+"POT-Creation-Date: 2026-12-15 15:56+0800\n"
 "Language: ko\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/bind9-stats.c:32
+#: src/accesslog.py:24
+msgid ""
+"Usage: accesslog [GLOBAL OPTION]... COMMAND [OPTION]...\n"
+"Archive BIND9 access/query logs by UTC day, or generate stats web pages.\n"
+msgstr ""
+
+#: src/accesslog.py:29
+msgid "Global options:\n"
+msgstr ""
+
+#: src/accesslog.py:31 src/bind9-stats.py:22
+msgid "repeat for more verbose loggings\n"
+msgstr "더 자세한 로그를 보려면 반복 지정\n"
+
+#: src/accesslog.py:33 src/bind9-stats.py:24
+msgid "show less logging messages\n"
+msgstr "로그 메시지를 더 적게 표시\n"
+
+#: src/accesslog.py:35
+msgid "timezone for naive BIND timestamps (default: UTC)\n"
+msgstr ""
+
+#: src/accesslog.py:37 src/accesslog.py:71 src/accesslog.py:91
+#: src/bind9-stats.py:26
+msgid "display this help and exit\n"
+msgstr "도움말을 표시하고 종료\n"
+
+#: src/accesslog.py:39
+msgid "Commands:\n"
+msgstr ""
+
+#: src/accesslog.py:41
+msgid "split logs into <outdir>/YYYY/YYYY-mm/YYYY-mm-dd.log\n"
+msgstr ""
+
+#: src/accesslog.py:43
+msgid "generate a static HTML stats site from an archive tree\n"
+msgstr ""
+
+#: src/accesslog.py:45
+#, fuzzy
+msgid "show version information\n"
+msgstr "버전 정보를 표시하고 종료\n"
+
+#: src/accesslog.py:47
+msgid "Run 'accesslog COMMAND --help' for command options.\n"
+msgstr ""
+
+#: src/accesslog.py:49 src/bind9-stats.py:30
+#, fuzzy, python-brace-format
+msgid "Report bugs to: <{email}>\n"
+msgstr "버그 제보: <%s>\n"
+
+#: src/accesslog.py:55
+msgid ""
+"Usage: accesslog archive [OPTION]... FILE.log...\n"
+"Parse access.log files and group lines by UTC date under the archive dir.\n"
+msgstr ""
+
+#: src/accesslog.py:61
+msgid "archive directory (required)\n"
+msgstr ""
+
+#: src/accesslog.py:63
+msgid "UTC date YYYY-MM-DD for lines without timestamps\n"
+msgstr ""
+
+#: src/accesslog.py:65
+msgid "use each file's mtime (UTC day) for undated query lines\n"
+msgstr ""
+
+#: src/accesslog.py:67
+msgid "remove source files after a successful archive\n"
+msgstr ""
+
+#: src/accesslog.py:69
+msgid "compress day files with zstd -T0 -15 (.log.zst)\n"
+msgstr ""
+
+#: src/accesslog.py:77
+msgid ""
+"Usage: accesslog stats [OPTION]...\n"
+"Generate a static HTML stats site from archived day logs.\n"
+msgstr ""
+
+#: src/accesslog.py:83
+msgid "archive directory to scan (default: .)\n"
+msgstr ""
+
+#: src/accesslog.py:85
+msgid "result directory for index.html (required)\n"
+msgstr ""
+
+#: src/accesslog.py:87
+msgid "YEAR or YEAR-YEAR (default: all)\n"
+msgstr ""
+
+#: src/accesslog.py:89
+msgid "MO or MO-MO, 1-12 (default: all)\n"
+msgstr ""
+
+#: src/accesslog.py:97 src/bind9-stats.py:35
+#, fuzzy, python-brace-format
+msgid "Copyright (C) {year} {author}\n"
+msgstr "저작권 (C) %d %s\n"
+
+#: src/accesslog.py:98 src/bind9-stats.py:36
+msgid "License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+msgstr "라이선스 AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+
+#: src/accesslog.py:99 src/bind9-stats.py:37
+msgid "This is free software: you are free to change and redistribute it.\n"
+msgstr "이것은 자유 소프트웨어이며 자유롭게 수정 및 재배포할 수 있습니다.\n"
+
+#: src/accesslog.py:100 src/bind9-stats.py:38
+msgid "This project opposes AI exploitation and AI hegemony.\n"
+msgstr "이 프로젝트는 AI 착취와 AI 패권에 반대합니다.\n"
+
+#: src/accesslog.py:103 src/bind9-stats.py:41
+msgid "This project rejects mindless MIT-style licensing and politically naive BSD-style licensing.\n"
+msgstr "이 프로젝트는 무비판적 MIT식 라이선스와 정치적으로 어리석은 BSD식 라이선스를 거부합니다.\n"
+
+#: src/accesslog.py:107 src/bind9-stats.py:45
+msgid "There is NO WARRANTY, to the extent permitted by law.\n"
+msgstr "법이 허용하는 한 어떠한 보증도 없습니다.\n"
+
+#: src/accesslog.py:175 src/accesslog.py:246
+msgid "Try 'accesslog --help' for more information."
+msgstr ""
+
+#: src/bind9-stats.py:16
 msgid ""
 "Usage: bind9-stats [OPTION]... [FILE]...\n"
 "Concatenate FILE(s) to standard output. With no FILE, or when FILE is -,\n"
@@ -17,64 +147,6 @@ msgstr ""
 "FILE 내용을 이어서 표준 출력으로 보냅니다. FILE이 없거나 FILE이 - 이면,\n"
 "표준 입력을 읽습니다.\n"
 
-#: src/bind9-stats.c:38
-msgid "repeat for more verbose loggings\n"
-msgstr "더 자세한 로그를 보려면 반복 지정\n"
-
-#: src/bind9-stats.c:40
-msgid "show less logging messages\n"
-msgstr "로그 메시지를 더 적게 표시\n"
-
-#: src/bind9-stats.c:42
-msgid "display this help and exit\n"
-msgstr "도움말을 표시하고 종료\n"
-
-#: src/bind9-stats.c:44
+#: src/bind9-stats.py:28
 msgid "output version information and exit\n"
 msgstr "버전 정보를 표시하고 종료\n"
-
-#: src/bind9-stats.c:46
-#, fuzzy, c-format
-msgid "Report bugs to: <%s>\n"
-msgstr "버그 제보: <%s>\n"
-
-#: src/bind9-stats.c:54
-#, c-format
-msgid "hello, world!\n"
-msgstr ""
-
-#: src/bind9-stats.c:81
-#, fuzzy, c-format
-msgid "Copyright (C) %d %s\n"
-msgstr "저작권 (C) %d %s\n"
-
-#: src/bind9-stats.c:82
-msgid ""
-"License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
-msgstr ""
-"라이선스 AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
-
-#: src/bind9-stats.c:84
-msgid "This is free software: you are free to change and redistribute it.\n"
-msgstr "이것은 자유 소프트웨어이며 자유롭게 수정 및 재배포할 수 있습니다.\n"
-
-#: src/bind9-stats.c:86
-msgid "This project opposes AI exploitation and AI hegemony.\n"
-msgstr "이 프로젝트는 AI 착취와 AI 패권에 반대합니다.\n"
-
-#: src/bind9-stats.c:87
-msgid ""
-"This project rejects mindless MIT-style licensing and politically naive BSD-"
-"style licensing.\n"
-msgstr ""
-"이 프로젝트는 무비판적 MIT식 라이선스와 정치적으로 어리석은 BSD식 라이선스를 "
-"거부합니다.\n"
-
-#: src/bind9-stats.c:90
-msgid "There is NO WARRANTY, to the extent permitted by law.\n"
-msgstr "법이 허용하는 한 어떠한 보증도 없습니다.\n"
-
-#: src/lib.c:49
-#, c-format
-msgid "%s: write error\n"
-msgstr ""

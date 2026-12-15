@@ -1,3 +1,16 @@
+bind9-stats (0.1.0) unstable; urgency=medium
+
+  * Add accesslog tool: archive, stats, and version commands.
+  * Parse BIND access/query logs, group by UTC day under YYYY/YYYY-
+    mm/YYYY-mm-dd.log.
+  * Stats command writes a static HTML report with optional year/month
+    filters.
+  * Optional zstd day-file compression (-T0 -15) and --delete for
+    sources.
+  * Handle BIND query logs without timestamps via --date / --mtime.
+
+ -- Lenik (谢继雷) <lenik@bodz.net>  Tue, 15 Dec 2026 15:46:41 +0800
+
 bind9-stats (0.0.1) unstable; urgency=medium
 
   * Initial release

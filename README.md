@@ -1,121 +1,74 @@
 # bind9-stats
 
-`bind9-stats` is a Python + Meson project template for small command-line apps.
-`bind9-stats` is one **example app** in this template; more apps can be added in the same repository.
+Tools for working with BIND9 access/query logs, plus a small example CLI
+(`bind9-stats`) from the project template.
 
-## Repository layout
+## Tools
 
-- `src/` - Python sources (`bind9-stats.py` example app and `commons.py` shared helpers)
-- `tests/` - Python unit tests (`unittest`)
-- `debian/` - Debian packaging metadata
-- `po/` - gettext message catalogs
-- `man/` - AsciiDoc man page sources (`man/*.adoc`)
-- `meson.build` - install rules, tests, and helper targets
-
-## Example app: `bind9-stats`
-
-`bind9-stats` is a cat-like utility:
+### `accesslog`
 
 ```bash
-bind9-stats [OPTION]... [FILE]...
+accesslog [GLOBAL OPTION]... COMMAND [OPTION]...
 ```
 
-- If no `FILE` is provided, it reads from `stdin`.
-- If a `FILE` is `-`, it reads from `stdin` at that position.
-- Output is written to `stdout`.
+**Global options:** `-v`/`--verbose`, `-q`/`--quiet`, `--timezone TZ`, `-h`/`--help`
 
-Supported options:
+#### `archive`
 
-- `-v`, `--verbose`
-- `-q`, `--quiet`
-- `-h`, `--help`
-- `--version`
+Parse access log files, group lines by **UTC date**, and write:
+
+```text
+<outdir>/<YYYY>/<YYYY-mm>/<YYYY-mm-dd>.log
+```
+
+```bash
+accesslog archive -o /var/lib/bind9-stats/archive /var/log/named/access.log
+accesslog archive -o archive --delete -z access.log*
+# BIND print-time off (lines start with "client …"):
+accesslog archive -o archive --mtime /mnt/ntfs/Q/*
+accesslog archive -o archive --date 2026-07-27 undated.log
+```
+
+- `-o`/`--outdir` — archive directory (required)
+- `--date YYYY-MM-DD` — UTC day for lines without timestamps
+- `--mtime` — use each file’s mtime (UTC day) for undated query lines
+- `--delete` — remove source files after success
+- `-z`/`--zstd` — compress with `zstd -T0 -15` (writes `.log.zst`)
+
+Naive BIND timestamps (classic local / bare ISO-8601) are interpreted in
+`--timezone` (default `UTC`) then converted to UTC for day grouping.
+
+#### `stats`
+
+Generate a static HTML stats site (`index.html`) from an archive tree:
+
+```bash
+accesslog stats -i archive -o /var/www/bind-stats
+accesslog stats -i archive -o web -y 2024-2026 -m 1-6
+```
+
+- `-i`/`--indir` — archive directory (default: `.`)
+- `-o`/`--outdir` — result directory (required)
+- `-y`/`--years` — `YEAR` or `YEAR-YEAR` (default: all)
+- `-m`/`--months` — `MO` or `MO-MO` (1–12, default: all)
+
+#### `version`
+
+```bash
+accesslog version
+```
+
+### `bind9-stats` (example)
+
+Cat-like utility: `bind9-stats [OPTION]... [FILE]...`
 
 ## Build and test
 
-### Build dependencies (Debian example)
-
 ```bash
-sudo apt install meson ninja-build python3 gettext asciidoctor
-```
-
-### Configure and build
-
-Use the absolute build directory `/build`:
-
-```bash
+sudo apt install meson ninja-build python3 gettext asciidoctor zstd
 meson setup /build
 ninja -C /build
-```
-
-### Run tests
-
-```bash
 meson test -C /build
-```
-
-Meson runs `python3 -m unittest discover` against `tests/test_*.py`.
-
-## i18n (gettext)
-
-`bind9-stats` uses gettext translations under `po/` (`*.po` + generated `.mo` files).
-
-Bind9Stats style recommends `po/LINGUAS` cover at least: **ar bn de es fr hi id it
-ja ko pt ru sv ta te th tr ur vi zh_CN zh_TW** (English is the msgid source;
-`zh-cn`/`zh-tw` map to `zh_CN`/`zh_TW`).
-
-- Installed runtime loads translations from system locale dir.
-- Dev runtime (`/build/bind9-stats`) prefers project-local translations from `/build/po` if present.
-
-### Sync translation catalogs
-
-Use `posync` to update catalogs from current source strings:
-
-```bash
-ninja -C /build posync
-```
-
-`posync` will:
-
-- add missing messages into each language from `po/LINGUAS`
-- remove obsolete messages no longer used in source
-
-### Build translation files
-
-```bash
-ninja -C /build
-```
-
-### Quick locale testing
-
-Prefer `LANGUAGE=<lang>` for predictable gettext selection in dev shells:
-
-```bash
-LANGUAGE=ja /build/bind9-stats -h
-LANGUAGE=zh_CN /build/bind9-stats -h
-```
-
-`LANG=<lang>.<encoding>` may depend on whether that locale is generated on your system.
-
-## Install / symlink helpers
-
-Normal install:
-
-```bash
-meson install -C /build
-```
-
-Debug symlink workflow (under configured prefix):
-
-```bash
-ninja -C /build install-symlinks
-ninja -C /build uninstall-symlinks
-```
-
-## Debian package
-
-```bash
-dpkg-buildpackage -us -uc
 ```
 
 ## License

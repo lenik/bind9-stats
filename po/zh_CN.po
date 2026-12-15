@@ -1,13 +1,149 @@
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: bind9-stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-24 22:31+0800\n"
+"POT-Creation-Date: 2026-12-15 15:56+0800\n"
 "Language: zh_CN\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/bind9-stats.c:32
+#: src/accesslog.py:24
+msgid ""
+"Usage: accesslog [GLOBAL OPTION]... COMMAND [OPTION]...\n"
+"Archive BIND9 access/query logs by UTC day, or generate stats web pages.\n"
+msgstr ""
+"用法：accesslog [全局选项]... 命令 [选项]...\n"
+"归档 BIND9 access/query 日志（按 UTC 日），或生成统计网页。\n"
+
+#: src/accesslog.py:29
+msgid "Global options:\n"
+msgstr "全局选项：\n"
+
+#: src/accesslog.py:31 src/bind9-stats.py:22
+msgid "repeat for more verbose loggings\n"
+msgstr "重复使用以输出更多详细日志\n"
+
+#: src/accesslog.py:33 src/bind9-stats.py:24
+msgid "show less logging messages\n"
+msgstr "显示更少的日志消息\n"
+
+#: src/accesslog.py:35
+msgid "timezone for naive BIND timestamps (default: UTC)\n"
+msgstr "无时区的 BIND 时间戳所用时区（默认：UTC）\n"
+
+#: src/accesslog.py:37 src/accesslog.py:71 src/accesslog.py:91
+#: src/bind9-stats.py:26
+msgid "display this help and exit\n"
+msgstr "显示此帮助并退出\n"
+
+#: src/accesslog.py:39
+msgid "Commands:\n"
+msgstr "命令：\n"
+
+#: src/accesslog.py:41
+msgid "split logs into <outdir>/YYYY/YYYY-mm/YYYY-mm-dd.log\n"
+msgstr "将日志拆分到 <outdir>/YYYY/YYYY-mm/YYYY-mm-dd.log\n"
+
+#: src/accesslog.py:43
+msgid "generate a static HTML stats site from an archive tree\n"
+msgstr "从归档目录生成静态 HTML 统计站点\n"
+
+#: src/accesslog.py:45
+msgid "show version information\n"
+msgstr "显示版本信息\n"
+
+#: src/accesslog.py:47
+msgid "Run 'accesslog COMMAND --help' for command options.\n"
+msgstr "运行 accesslog COMMAND --help 查看命令选项。\n"
+
+#: src/accesslog.py:49 src/bind9-stats.py:30
+#, python-brace-format
+msgid "Report bugs to: <{email}>\n"
+msgstr "报告问题到：<%s>\n"
+
+#: src/accesslog.py:55
+msgid ""
+"Usage: accesslog archive [OPTION]... FILE.log...\n"
+"Parse access.log files and group lines by UTC date under the archive dir.\n"
+msgstr ""
+"用法：accesslog archive [选项]... FILE.log...\n"
+"解析 access.log，按 UTC 日期归入归档目录。\n"
+
+#: src/accesslog.py:61
+msgid "archive directory (required)\n"
+msgstr "归档目录（必需）\n"
+
+#: src/accesslog.py:63
+msgid "UTC date YYYY-MM-DD for lines without timestamps\n"
+msgstr "无时间戳行所用的 UTC 日期 YYYY-MM-DD\n"
+
+#: src/accesslog.py:65
+msgid "use each file's mtime (UTC day) for undated query lines\n"
+msgstr "无日期查询行使用各文件 mtime 的 UTC 日\n"
+
+#: src/accesslog.py:67
+msgid "remove source files after a successful archive\n"
+msgstr "归档成功后删除源文件\n"
+
+#: src/accesslog.py:69
+msgid "compress day files with zstd -T0 -15 (.log.zst)\n"
+msgstr "用 zstd -T0 -15 压缩日文件（.log.zst）\n"
+
+#: src/accesslog.py:77
+msgid ""
+"Usage: accesslog stats [OPTION]...\n"
+"Generate a static HTML stats site from archived day logs.\n"
+msgstr ""
+"用法：accesslog stats [选项]...\n"
+"从按日归档的日志生成静态 HTML 统计站点。\n"
+
+#: src/accesslog.py:83
+msgid "archive directory to scan (default: .)\n"
+msgstr "要扫描的归档目录（默认：.）\n"
+
+#: src/accesslog.py:85
+msgid "result directory for index.html (required)\n"
+msgstr "index.html 结果目录（必需）\n"
+
+#: src/accesslog.py:87
+msgid "YEAR or YEAR-YEAR (default: all)\n"
+msgstr "YEAR 或 YEAR-YEAR（默认：全部）\n"
+
+#: src/accesslog.py:89
+msgid "MO or MO-MO, 1-12 (default: all)\n"
+msgstr "MO 或 MO-MO，1–12（默认：全部）\n"
+
+#: src/accesslog.py:97 src/bind9-stats.py:35
+#, python-brace-format
+msgid "Copyright (C) {year} {author}\n"
+msgstr "版权所有 (C) %d %s\n"
+
+#: src/accesslog.py:98 src/bind9-stats.py:36
+msgid "License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+msgstr "许可证 AGPL-3.0-or-later：<https://www.gnu.org/licenses/agpl-3.0.html>\n"
+
+#: src/accesslog.py:99 src/bind9-stats.py:37
+msgid "This is free software: you are free to change and redistribute it.\n"
+msgstr "这是自由软件：你可以自由修改并重新分发。\n"
+
+#: src/accesslog.py:100 src/bind9-stats.py:38
+msgid "This project opposes AI exploitation and AI hegemony.\n"
+msgstr "本项目反对 AI 剥削与 AI 霸权。\n"
+
+#: src/accesslog.py:103 src/bind9-stats.py:41
+msgid "This project rejects mindless MIT-style licensing and politically naive BSD-style licensing.\n"
+msgstr "本项目反对无脑 MIT 式许可证和政治愚蠢 BSD 式许可证。\n"
+
+#: src/accesslog.py:107 src/bind9-stats.py:45
+msgid "There is NO WARRANTY, to the extent permitted by law.\n"
+msgstr "在法律允许范围内，不提供任何担保。\n"
+
+#: src/accesslog.py:175 src/accesslog.py:246
+msgid "Try 'accesslog --help' for more information."
+msgstr "请运行 accesslog --help 获取更多信息。"
+
+#: src/bind9-stats.py:16
 msgid ""
 "Usage: bind9-stats [OPTION]... [FILE]...\n"
 "Concatenate FILE(s) to standard output. With no FILE, or when FILE is -,\n"
@@ -17,62 +153,6 @@ msgstr ""
 "将文件内容连接并输出到标准输出。若未提供文件，或文件为 -，\n"
 "则从标准输入读取。\n"
 
-#: src/bind9-stats.c:38
-msgid "repeat for more verbose loggings\n"
-msgstr "重复使用以输出更多详细日志\n"
-
-#: src/bind9-stats.c:40
-msgid "show less logging messages\n"
-msgstr "显示更少的日志消息\n"
-
-#: src/bind9-stats.c:42
-msgid "display this help and exit\n"
-msgstr "显示此帮助并退出\n"
-
-#: src/bind9-stats.c:44
+#: src/bind9-stats.py:28
 msgid "output version information and exit\n"
 msgstr "输出版本信息并退出\n"
-
-#: src/bind9-stats.c:46
-#, fuzzy, c-format
-msgid "Report bugs to: <%s>\n"
-msgstr "报告问题到：<%s>\n"
-
-#: src/bind9-stats.c:54
-#, c-format
-msgid "hello, world!\n"
-msgstr ""
-
-#: src/bind9-stats.c:81
-#, fuzzy, c-format
-msgid "Copyright (C) %d %s\n"
-msgstr "版权所有 (C) %d %s\n"
-
-#: src/bind9-stats.c:82
-msgid ""
-"License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
-msgstr ""
-"许可证 AGPL-3.0-or-later：<https://www.gnu.org/licenses/agpl-3.0.html>\n"
-
-#: src/bind9-stats.c:84
-msgid "This is free software: you are free to change and redistribute it.\n"
-msgstr "这是自由软件：你可以自由修改并重新分发。\n"
-
-#: src/bind9-stats.c:86
-msgid "This project opposes AI exploitation and AI hegemony.\n"
-msgstr "本项目反对 AI 剥削与 AI 霸权。\n"
-
-#: src/bind9-stats.c:87
-msgid ""
-"This project rejects mindless MIT-style licensing and politically naive BSD-"
-"style licensing.\n"
-msgstr "本项目反对无脑 MIT 式许可证和政治愚蠢 BSD 式许可证。\n"
-
-#: src/bind9-stats.c:90
-msgid "There is NO WARRANTY, to the extent permitted by law.\n"
-msgstr "在法律允许范围内，不提供任何担保。\n"
-
-#: src/lib.c:49
-#, c-format
-msgid "%s: write error\n"
-msgstr ""

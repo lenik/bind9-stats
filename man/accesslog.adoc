@@ -1,0 +1,116 @@
+= accesslog(1)
+Lenik <bind9-stats@bodz.net>
+v{project-version}, {project-year}
+:doctype: manpage
+:manmanual: User Commands
+:mansource: bind9-stats
+:man-linkstyle: blue R <>
+:nofooter:
+
+== Name
+
+accesslog - archive BIND9 access logs and generate stats pages
+
+== Synopsis
+
+*accesslog* [_GLOBAL OPTION_]... _COMMAND_ [_OPTION_]...
+
+== Description
+
+*accesslog* works with BIND9 access/query log files.
+
+The *archive* command parses log lines, groups them by *UTC calendar day*, and
+writes day files under an archive directory:
+
+  _outdir_/_YYYY_/_YYYY-mm_/_YYYY-mm-dd_.log
+
+The *stats* command scans an archive tree and writes a static HTML report
+(*index.html*) with query totals, daily/monthly series, and top clients, names,
+and query types.
+
+Timestamps without an explicit zone (classic BIND *print-time local* / bare
+ISO-8601) are interpreted in the timezone given by *--timezone* (default *UTC*),
+then converted to UTC for day grouping.
+
+== Global options
+
+*-v, --verbose*::
+  Increase logging to standard error. Repeat for more detail.
+
+*-q, --quiet*::
+  Suppress status messages.
+
+*--timezone* _TZ_::
+  IANA timezone name used for naive timestamps (default: *UTC*).
+
+*-h, --help*::
+  Show a usage summary and exit.
+
+== Commands
+
+=== archive
+
+*accesslog* *archive* *-o* _DIR_ [_OPTION_]... _FILE.log_...
+
+*-o, --outdir* _DIR_::
+  Archive root directory (required).
+
+*--date* _YYYY-MM-DD_::
+  UTC calendar day to use for query lines that have no timestamp
+  (common when BIND *print-time* is off).
+
+*--mtime*::
+  For undated query lines, use each source file's modification time
+  converted to a UTC calendar day. Mutually exclusive with *--date*.
+
+*--delete*::
+  Remove each source file after it is archived successfully.
+
+*-z, --zstd*::
+  Compress each day file with *zstd -T0 -15*, writing *.log.zst*
+  (concatenated zstd frames are appended when a day file already exists).
+
+=== stats
+
+*accesslog* *stats* *-o* _DIR_ [_OPTION_]...
+
+*-i, --indir* _DIR_::
+  Archive directory to scan (default: current directory).
+
+*-o, --outdir* _DIR_::
+  Directory for the generated *index.html* (required).
+
+*-y, --years* _YEAR_[-_YEAR_]::
+  Limit to one year or an inclusive year range (default: all).
+
+*-m, --months* _MO_[-_MO_]::
+  Limit to one month or an inclusive month range 1–12 (default: all).
+
+=== version
+
+*accesslog* *version*::
+  Print version and license information.
+
+== Exit status
+
+*0*::
+  Success.
+
+*1*::
+  An error occurred (bad options, I/O error, or missing tools such as *zstd*).
+
+== Author
+
+Written by {project-author} <{project-email}>.
+
+== Copyright
+
+Copyright (C) {project-year}.
+License AGPL-3.0-or-later.
+This is free software: you are free to change and redistribute it under the
+terms of the GNU Affero General Public License.
+There is NO WARRANTY, to the extent permitted by law.
+See the LICENSE file in the source distribution for the full license text,
+including supplemental terms stating this project opposes AI exploitation and
+AI hegemony, and rejects mindless MIT-style licensing and politically naive
+BSD-style licensing.

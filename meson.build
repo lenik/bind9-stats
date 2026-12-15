@@ -37,27 +37,55 @@ pkgdocdir = datadir / 'doc' / meson.project_name()
 
 subdir('po')
 
-bind9-stats_exe = custom_target(
+copy_py = [
+    py,
+    '-c',
+    'import os, shutil, sys; shutil.copyfile(sys.argv[1], sys.argv[2]); os.chmod(sys.argv[2], 0o755)',
+]
+
+bind9_stats_exe = custom_target(
     'bind9-stats',
     input: 'src/bind9-stats.py',
     output: 'bind9-stats',
-    command: [
-        py,
-        '-c',
-        'import os, shutil, sys; shutil.copyfile(sys.argv[1], sys.argv[2]); os.chmod(sys.argv[2], 0o755)',
-        '@INPUT@',
-        '@OUTPUT@',
-    ],
+    command: copy_py + ['@INPUT@', '@OUTPUT@'],
     build_by_default: true,
     install: true,
     install_dir: bindir,
 )
 
-commons_mod = custom_target(
-    'commons',
-    input: 'src/commons.py',
-    output: 'commons.py',
-    command: ['cp', '@INPUT@', '@OUTPUT@'],
+accesslog_exe = custom_target(
+    'accesslog',
+    input: 'src/accesslog.py',
+    output: 'accesslog',
+    command: copy_py + ['@INPUT@', '@OUTPUT@'],
+    build_by_default: true,
+    install: true,
+    install_dir: bindir,
+)
+
+foreach mod : ['commons', 'accesslog_parse', 'accesslog_archive', 'accesslog_stats']
+    custom_target(
+        mod,
+        input: 'src' / (mod + '.py'),
+        output: mod + '.py',
+        command: ['cp', '@INPUT@', '@OUTPUT@'],
+        build_by_default: true,
+        install: true,
+        install_dir: bindir,
+    )
+endforeach
+
+custom_target(
+    'VERSION',
+    output: 'VERSION',
+    command: [
+        'sh',
+        '-c',
+        'echo "$1" > "$2"',
+        'sh',
+        meson.project_version(),
+        '@OUTPUT@',
+    ],
     build_by_default: true,
     install: true,
     install_dir: bindir,
@@ -70,6 +98,12 @@ install_data(
 )
 
 install_data(
+    'accesslog.bash',
+    install_dir: datadir / 'bash-completion' / 'completions',
+    rename: 'accesslog',
+)
+
+install_data(
     [
         'LICENSE',
         'README.md',
@@ -78,24 +112,30 @@ install_data(
     install_dir: pkgdocdir,
 )
 
-custom_target(
-    'bind9-stats-man',
-    input: 'man/bind9-stats.adoc',
-    output: 'bind9-stats.1',
-    command: [
-        asciidoctor,
-        '-b', 'manpage',
-        '-a', 'project-version=' + meson.project_version(),
-        '-a', 'project-year=@0@'.format(project_year),
-        '-a', 'project-author=' + project_author,
-        '-a', 'project-email=' + project_email,
-        '-o', '@OUTPUT@',
-        '@INPUT@',
-    ],
-    build_by_default: true,
-    install: true,
-    install_dir: mandir / 'man1',
-)
+man_attrs = [
+    '-a', 'project-version=' + meson.project_version(),
+    '-a', 'project-year=@0@'.format(project_year),
+    '-a', 'project-author=' + project_author,
+    '-a', 'project-email=' + project_email,
+]
+
+foreach man : ['bind9-stats', 'accesslog']
+    custom_target(
+        man + '-man',
+        input: 'man' / (man + '.adoc'),
+        output: man + '.1',
+        command: [
+            asciidoctor,
+            '-b', 'manpage',
+        ] + man_attrs + [
+            '-o', '@OUTPUT@',
+            '@INPUT@',
+        ],
+        build_by_default: true,
+        install: true,
+        install_dir: mandir / 'man1',
+    )
+endforeach
 
 test(
     'python-unit',
@@ -139,8 +179,15 @@ run_target(
             mandir="@3@"
             mkdir -p "$bindir" "$datadir/bash-completion/completions" "$mandir/man1"
             sudo ln -sfn "@BUILD_ROOT@/bind9-stats" "$bindir/bind9-stats"
+            sudo ln -sfn "@BUILD_ROOT@/accesslog" "$bindir/accesslog"
             sudo ln -sfn "@BUILD_ROOT@/bind9-stats.1" "$mandir/man1/bind9-stats.1"
+            sudo ln -sfn "@BUILD_ROOT@/accesslog.1" "$mandir/man1/accesslog.1"
             sudo ln -sfn "@SOURCE_ROOT@/bind9-stats.bash" "$datadir/bash-completion/completions/bind9-stats"
+            sudo ln -sfn "@SOURCE_ROOT@/accesslog.bash" "$datadir/bash-completion/completions/accesslog"
+            for m in commons accesslog_parse accesslog_archive accesslog_stats; do
+                sudo ln -sfn "@BUILD_ROOT@/$m.py" "$bindir/$m.py"
+            done
+            sudo ln -sfn "@BUILD_ROOT@/VERSION" "$bindir/VERSION"
             printf "Symlinks installed under %s\n" "$prefix"
         '''.format(get_option('prefix'), bindir, datadir, mandir),
     ],
@@ -155,7 +202,18 @@ run_target(
             bindir="@1@"
             datadir="@2@"
             mandir="@3@"
-            for p in "$bindir/bind9-stats" "$mandir/man1/bind9-stats.1" "$datadir/bash-completion/completions/bind9-stats"
+            for p in \
+                "$bindir/bind9-stats" \
+                "$bindir/accesslog" \
+                "$bindir/commons.py" \
+                "$bindir/accesslog_parse.py" \
+                "$bindir/accesslog_archive.py" \
+                "$bindir/accesslog_stats.py" \
+                "$bindir/VERSION" \
+                "$mandir/man1/bind9-stats.1" \
+                "$mandir/man1/accesslog.1" \
+                "$datadir/bash-completion/completions/bind9-stats" \
+                "$datadir/bash-completion/completions/accesslog"
             do
                 if [ -L "$p" ]; then
                     sudo rm -f "$p"
