@@ -8,6 +8,8 @@ bind9-stats (0.1.0) unstable; urgency=medium
   * Optional zstd day-file compression (-T0 -15) and --delete for
     sources.
   * Handle BIND query logs without timestamps via --date / --mtime.
+  * RPM packaging: noarch script package; sync %files with Meson
+    accesslog installs.
 
  -- Lenik (谢继雷) <lenik@bodz.net>  Tue, 15 Dec 2026 15:46:41 +0800
 

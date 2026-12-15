@@ -4,10 +4,14 @@
 %{!?version:%global version 0.0.0}
 %{!?srcversion:%global srcversion %{version}}
 
+# Script-only package: no native objects / debuginfo.
+BuildArch:      noarch
+%global debug_package %{nil}
+
 Name:           bind9-stats
 Version:        %{version}
 Release:        1%{?dist}
-Summary:        Meson-based CLI project template with example app
+Summary:        BIND9 access-log archive and stats tools
 
 License:        AGPL-3.0-or-later
 URL:            https://github.com/lenik/bind9-stats
@@ -21,11 +25,13 @@ BuildRequires:  gettext
 BuildRequires:  asciidoctor
 
 Requires:       python3
+Recommends:     zstd
 
 %description
-bind9-stats is a template repository for small Python command-line utilities.
-It currently ships the bind9-stats example application and Debian packaging
-metadata, and includes Python unittest integration.
+Tools for BIND9 access/query logs: accesslog archives logs by UTC day
+and generates a static HTML stats site; bind9-stats remains available as
+a small example utility. Includes man pages, bash completion, and
+Python unit tests.
 
 %prep
 %setup -q -n %{name}-%{srcversion}
@@ -46,13 +52,22 @@ meson install -C build --destdir=%{buildroot}
 
 %files
 %{_bindir}/bind9-stats
-%{_bindir}/common_lib.py
+%{_bindir}/accesslog
+%{_bindir}/commons.py
+%{_bindir}/accesslog_parse.py
+%{_bindir}/accesslog_archive.py
+%{_bindir}/accesslog_stats.py
+%{_bindir}/VERSION
 %{_datadir}/bash-completion/completions/bind9-stats
+%{_datadir}/bash-completion/completions/accesslog
 %{_mandir}/man1/bind9-stats.1*
+%{_mandir}/man1/accesslog.1*
 %{_datadir}/doc/%{name}/
 %{_datadir}/locale/*/LC_MESSAGES/bind9-stats.mo
 
 %changelog
+* Tue Dec 15 2026 Lenik <bind9-stats@bodz.net>
+- Ship accesslog tool; sync %files with Meson installs; noarch script package.
 * Thu Aug 20 2026 Lenik <bind9-stats@bodz.net>
 - Align spec with debian/control (Meson, AGPL-3.0-or-later).
 - Version comes from `zfr version`, the same method meson.build uses.
